@@ -1,0 +1,367 @@
+/* ============================
+   Estilos gerais
+   ============================ */
+
+body {
+    background-color: #f8fafd;
+    font-family: 'Figtree', sans-serif;
+    color: #252525;
+    padding: 2rem;
+}
+
+/* Centraliza o conteúdo com largura máxima */
+main {
+    max-width: 700px;
+    margin: clamp(2rem, 7vh, 5rem) auto 0;
+}
+
+/* ============================
+   Seção hero (título + subtítulo)
+   ============================ */
+
+.hero {
+    text-align: center;
+    padding-bottom: 3rem;
+}
+
+.hero .title {
+    font-size: 2rem;
+    font-weight: bold;
+    padding-bottom: 1.5rem;
+}
+
+.hero .subtitle {
+    font-size: 1.125rem;
+    color: #828282;
+}
+
+/* ============================
+   Caixas (cards) do layout
+   ============================ */
+
+.box {
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(132, 148, 165, 0.1);
+    border-radius: 8px;
+    margin-bottom: 3rem;
+}
+
+/* ============================
+   Área da senha gerada
+   ============================ */
+
+.password {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+}
+
+/* O texto ocupa todo o espaço disponível */
+.password .text {
+    flex: 1;
+}
+
+/* Input que exibe a senha (fonte monospace para melhor leitura) */
+.password .text input {
+    font-family: "Inconsolata", serif;
+    font-size: 3rem;
+    border: none;
+    outline: none;
+    cursor: default;
+    height: 52px;
+    width: 100%;
+    transition: all 0.2s;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Classes de tamanho de fonte que mudam conforme o comprimento da senha */
+.password .text input.font-sm {
+    font-size: 2rem;
+}
+
+.password .text input.font-xs {
+    font-size: 1.5rem;
+}
+
+.password .text input.font-xxs {
+    font-size: 1rem;
+}
+
+/* ============================
+   Botões de ação (copiar e atualizar)
+   ============================ */
+
+.password .actions button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+/* Transição suave nos ícones */
+.password .actions button img {
+    transition: transform 0.2s;
+}
+
+/* Hover: aumenta opacidade */
+.password .actions button:hover {
+    opacity: 1;
+}
+
+/* Animação de rotação 360° no botão refresh ao clicar */
+.password .actions button.is-spinning {
+    animation: refresh-spin 0.7s ease;
+}
+
+@keyframes refresh-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ============================
+   Barra indicadora de segurança
+   ============================ */
+
+.security-indicator {
+    height: 10px;
+    background-color: #ddd;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* Barra que cresce/diminui conforme a força da senha */
+.security-indicator .bar {
+    height: 10px;
+    border-top-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+
+    transition: all 0.2s;
+}
+
+/* Quando a barra atinge 100%, remove arredondamento do canto direito */
+.security-indicator .bar.completed {
+    border-top-right-radius: 0;
+}
+
+/* Cores da barra conforme nível de segurança */
+.security-indicator .bar.critical {
+    background-color: #eb5757;
+}
+
+.security-indicator .bar.warning {
+    background-color: #f2c94c;
+}
+
+.security-indicator .bar.safe {
+    background-color: #27ae60;
+}
+
+/* ============================
+   Seção de personalização
+   ============================ */
+
+.customize {
+    padding: 1rem 1.5rem;
+}
+
+.customize .title {
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 1.75rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    padding-bottom: 0.75rem;
+}
+
+.customize .actions {
+    display: flex;
+    gap: 3rem;
+    color: #828282;
+}
+
+.customize .password-length {
+    flex: 1;
+}
+
+/* ============================
+   Slider de tamanho da senha
+   ============================ */
+
+.customize .password-length .slider {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 10px;
+    background: #dddddd;
+    outline: none;
+    border-radius: 8px;
+    width: 100%;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    margin-top: 1rem;
+}
+
+.customize .password-length .slider:hover {
+    opacity: 1;
+}
+
+/* Estilo do "thumb" (bolinha) do slider - Chrome/Safari */
+.customize .password-length .slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #00847f;
+    cursor: pointer;
+    border-radius: 25px;
+}
+
+/* Estilo do "thumb" do slider - Firefox */
+.customize .password-length .slider::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: #00847f;
+    cursor: pointer;
+    border-radius: 25px;
+}
+
+/* ============================
+   Checkboxes customizados
+   ============================ */
+
+.checkbox-container {
+    display: block;
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Esconde o checkbox nativo */
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Checkbox visual customizado */
+.checkbox-container .checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #dddddd;
+    transition: all 0.2s;
+}
+
+/* Hover no checkbox */
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #cccccc;
+}
+
+/* Checkbox marcado */
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #00847f;
+}
+
+/* "Tick" (✓) do checkbox quando marcado */
+.checkbox-container .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 9px;
+    top: 5px;
+    width: 5px;
+    height: 13px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* ============================
+   Botão "Copiar Senha"
+   ============================ */
+
+.submit {
+    text-align: center;
+}
+
+.submit button {
+    background-color: #00847f;
+    color: #fff;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.375rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.submit button:hover {
+    background-color: #00665e;
+}
+
+/* ============================
+   Responsividade (telas pequenas)
+   ============================ */
+
+@media only screen and (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    main {
+        margin-top: 1.5rem;
+    }
+
+    .hero {
+        padding: 1rem;
+    }
+
+    .box {
+        margin-left: 0.75rem;
+        margin-right: 0.75rem;
+    }
+
+    .password {
+        padding: 1rem;
+    }
+
+    .password .text input {
+        font-size: 1.5rem;
+    }
+
+    .password .text input.font-sm {
+        font-size: 1.2rem;
+    }
+
+    .password .text input.font-xs {
+        font-size: 1rem;
+    }
+
+    .password .text input.font-xxs {
+        font-size: 1rem;
+    }
+
+    .password .actions img {
+        width: 24px;
+    }
+}

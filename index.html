@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gerador de Senhas</title>
+
+    <!-- Estilos do projeto -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/reset.css">
+
+    <!-- Fontes do Google: Figtree (textos) e Inconsolata (senha) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,600;1,600&family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+
+        <!-- hero -->
+        <section class="hero">
+
+            <h1 class="title">Gerador de Senhas</h1>
+            <p class="subtitle">
+                Utilize o gerador para criar senhas seguras, onde você pode personalizar o comprimento e os caracteres incluídos.
+            </p>
+        
+        </section>
+
+        <!-- Seção da senha gerada + barra de segurança -->
+        <section class="box">
+            <div class="password">
+                <!-- Campo onde a senha gerada é exibida -->
+                <div class="text">
+                    <input type="text" name="password" id="password">
+                </div>
+                <!-- Botões de ação: copiar e atualizar senha -->
+                <div class="actions">
+                    <button id="copy-1">
+                        <img src="assets/icons/copy.svg" width="42">
+                    </button>
+                    <button id="refresh">
+                        <img src="assets/icons/refresh.svg" width="42">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra que mostra a força da senha (muda de cor e tamanho) -->
+            <div class="security-indicator">
+                <div id="indicator-bar" class="bar critical"></div>
+            </div>
+        </section>
+
+        <!-- Seção de personalização da senha -->
+        <section class="box customize">
+            <h3 class="title">Personalizar</h3>
+            <div class="actions">
+                <!-- Slider para definir o tamanho da senha (4 a 64) -->
+                <div class="password-length">
+                    <p>Tamanho: <span id="password-length-text">16</span></p>
+                    <input type="range" name="password-length" id="password-length" class="slider" value="16" min="4" max="64"/>
+                </div>
+                <!-- Checkboxes para incluir tipos de caracteres -->
+                <div class="config">
+                    <label class="checkbox-container">
+                        <span class="text">Maiúsculas</span>
+                        <input type="checkbox" class="uppercase-check" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        <span class="text">Números</span>
+                        <input type="checkbox" class="number-check" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="checkbox-container">
+                        <span class="text">Símbolos</span>
+                        <input type="checkbox" class="symbol-check" checked>
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botão principal para copiar a senha -->
+        <div class="submit">
+            <button id="copy-2">Copiar Senha</button>
+        </div>
+
+    </main>
+
+    <!-- Script principal com toda a lógica do gerador -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
